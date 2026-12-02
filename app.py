@@ -49,12 +49,8 @@ st.caption(
 
 # Let the user decide which consumption estimate to use.
 estimate_source = st.radio(
-    "How would you like to estimate your water use?",
-    [
-        "Enter my own estimate",
-        "Estimate from my household's activities",
-        "Use AI national estimate",
-    ],
+    "Which consumption estimate would you like to use?",
+    ["Use AI national estimate", "Enter my own estimate"]
 )
 
 with st.form("water_plan"):
@@ -74,28 +70,15 @@ with st.form("water_plan"):
     )
 
     if estimate_source == "Enter my own estimate":
+        # Allow the household to supply its own daily-use estimate.
         daily_use = st.number_input(
-            "Daily water use per person (litres)",
+            "Estimated daily use per person (litres)",
             min_value=1.0,
             value=100.0,
-            step=5.0,
+            step=5.0
         )
-
-    elif estimate_source == "Estimate from my household's activities":
-        st.write("Estimate the litres used by your **whole household** in one day.")
-
-        showers = st.number_input("Showers and baths (L/day)", min_value=0.0)
-        toilets = st.number_input("Toilet flushing (L/day)", min_value=0.0)
-        laundry = st.number_input("Laundry (L/day)", min_value=0.0)
-        other = st.number_input(
-            "Cooking, dishes and other uses (L/day)", min_value=0.0
-        )
-
-        # The planner expects litres per person per day.
-        # Divide by household size so it doesn't count everyone twice.
-        daily_use = (showers + toilets + laundry + other) / people
-
     else:
+        # Use the prediction from the saved model.
         daily_use = ai_estimate
         st.write(f"Using AI reference: **{daily_use:.1f} litres/person/day**")
 
