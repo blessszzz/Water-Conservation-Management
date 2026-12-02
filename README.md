@@ -80,10 +80,8 @@ Reservoir levels are shaped by autoregressive persistence (prior storage), seaso
 
 ---
 
-## 5. Use of AI Tools (Declaration)
+## 5. Use of AI Tools 
 
-* **AI Assistant:** **Claude** was used to `[DESCRIBE: e.g., help structure the evaluation, the shortage-days method, and the app code, and to explain the rubric]`.
-* **Human Verification:** All code was reviewed, executed, and verified by the team members, who can explain every component of the pipeline.
 * **Pre-Trained Models:** **None.** All ML models (Scikit-learn **Linear Regression**, **Random Forest**, **Extra Trees**, and **Decision Tree** models where used) were trained from scratch on the project dataset.
 
 ---
