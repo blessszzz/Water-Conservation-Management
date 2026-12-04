@@ -88,11 +88,10 @@ Reservoir levels are shaped by autoregressive persistence (prior storage), seaso
 
 ## 6. Repository Structure & Usage
 
-`[UPDATE THIS SECTION WITH YOUR ACTUAL FILES AND COMMANDS]`
 
 ```text
 ├── data/               # Raw and processed monthly reservoir datasets
 ├── notebooks/          # Exploratory analysis, training, and walk-forward validation
 ├── src/                # Preprocessing, feature engineering, forecasting, storage-days logic
-├── app/                # Dashboard / application interface (if applicable)
+├── app/                # Dashboard / application interface 
 └── README.md
